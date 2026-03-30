@@ -1,0 +1,155 @@
+# Struttura dettagliata dei contenuti
+
+## Presentazione (11 slide)
+
+| # | Tipo | Titolo | Formule/Concetti chiave |
+|---|------|--------|------------------------|
+| 1 | Copertina | Il Campo Elettrico | E = F/q₀ |
+| 2 | Indice | Indice degli argomenti | 6 sezioni |
+| 3 | Contenuto | Il vettore campo elettrico | E = F/q₀, E_tot = ΣEᵢ |
+| 4 | Contenuto | Campo di una carica puntiforme | E = k\|Q\|/r², k, ε₀ |
+| 5 | Contenuto | Linee di campo | 5 proprietà, dipolo |
+| 6 | Contenuto | Campo elettrico uniforme | E = σ/ε₀, E = V/d |
+| 7 | Contenuto | Circuitazione | Γ(E) = 0, W = q·E·d·cosθ |
+| 8 | Contenuto | Flusso e teorema di Gauss | Φ = E·A·cosθ, Φ = Q/ε₀ |
+| 9 | Riepilogo | Formule fondamentali | Tutte e 6 le formule chiave |
+| 10 | Mappa | Mappa concettuale | Nodi collegati |
+| 11 | Chiusura | Capitolo 15 completato | Tag riassuntivi |
+
+---
+
+## Flashcard (100 card)
+
+### Sezione 01 — Il vettore campo elettrico (#001–018)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 001 | T | Definizione di E |
+| 002 | T | Unità di misura di E |
+| 003 | T | E scalare o vettore? |
+| 004 | T | Principio di sovrapposizione |
+| 005 | R | Perché usare carica di prova piccola? |
+| 006 | E | Calcolo E da F e q₀ |
+| 007 | E | Forza su carica negativa in campo dato |
+| 008 | R | Campo nel punto medio di un dipolo |
+| 009 | T | Campo come proprietà dello spazio |
+| 010 | R | Punto a campo nullo tra cariche uguali |
+| 011 | E | Somma vettoriale di due campi perpendicolari |
+| 012 | T | E dipende da q₀? |
+| 013 | R | E = 0 implica F = 0? |
+| 014 | E | Tre campi a 120°: risultante |
+| 015 | T | Differenza tra E e F |
+| 016 | R | Elettrone vs protone nello stesso campo |
+| 017 | E | Determinare E da F vettoriale |
+| 018 | R | Principio di sovrapposizione e campi intensi |
+
+### Sezione 02 — Campo di una carica puntiforme (#019–035)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 019 | T | Formula E carica puntiforme |
+| 020 | T | Valore e unità di ε₀ |
+| 021 | E | Calcolo E a distanza data |
+| 022 | E | Distanza da E assegnato |
+| 023 | R | E se distanza raddoppia |
+| 024 | T | Formula per Q negativa |
+| 025 | E | Campo nel punto medio tra +Q e +Q |
+| 026 | E | Campo nel punto medio tra +Q e −Q |
+| 027 | R | Perché la legge è inversa del quadrato? |
+| 028 | T | Valore di k e relazione con ε₀ |
+| 029 | E | Campo all'interno dell'atomo di idrogeno |
+| 030 | R | Analogia/differenza con gravitazione |
+| 031 | E | Forza e accelerazione su elettrone |
+| 032 | T | Direzione del campo di carica puntiforme |
+| 033 | R | Punto nullo tra +4Q e +Q (ragionamento) |
+| 034 | E | Campo di carica negativa con verso |
+| 035 | R | Perché r² e non r o r³? |
+
+### Sezione 03 — Linee di campo (#036–049)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 036 | T | 5 proprietà delle linee di campo |
+| 037 | T | Densità delle linee e intensità del campo |
+| 038 | R | Perché le linee non si incrociano? |
+| 039 | T | Linee di carica positiva isolata |
+| 040 | T | Linee del dipolo elettrico |
+| 041 | R | Le linee possono essere chiuse? |
+| 042 | R | Come si riconosce il campo uniforme? |
+| 043 | E | Confronto densità linee in due regioni |
+| 044 | T | Linee e direzione di E |
+| 045 | R | Cariche +Q e +2Q: densità e punto nullo |
+| 046 | T | Linee vicino a un conduttore carico |
+| 047 | R | Linee: direzione e intensità insieme |
+| 048 | R | Punto nullo tra +Q e −Q? |
+| 049 | E | Linee emesse/assorbite da cariche diverse |
+
+### Sezione 04 — Campo elettrico uniforme (#050–061)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 050 | T | Definizione campo uniforme |
+| 051 | T | Formula E condensatore piano |
+| 052 | E | Calcolo E da Q e area armature |
+| 053 | E | Forza e accelerazione su elettrone in campo |
+| 054 | R | Analogia con moto del proiettile |
+| 055 | E | Deflessione di un protone nel campo |
+| 056 | T | Effetto di bordo del condensatore |
+| 057 | R | Moto parallelo al campo |
+| 058 | R | Perché E non dipende da d? |
+| 059 | E | E da ddp e distanza armature |
+| 060 | T | Relazioni E, V, d nel condensatore |
+| 061 | R | Rigore dielettrico dell'aria |
+
+### Sezione 05 — Circuitazione del campo (#062–075)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 062 | T | Definizione circuitazione |
+| 063 | T | Teorema della circuitazione |
+| 064 | T | Campo conservativo: significato |
+| 065 | E | Lavoro su percorso chiuso |
+| 066 | R | Γ(E) = 0 vs campo magnetico |
+| 067 | T | Formula del lavoro W_AB |
+| 068 | E | Lavoro nella direzione del campo |
+| 069 | E | Lavoro perpendicolare al campo |
+| 070 | R | Due percorsi A→B: stesso lavoro? |
+| 071 | T | Energia potenziale elettrica Uₑ |
+| 072 | R | Carica positiva nel verso del campo: U aumenta? |
+| 073 | E | ΔU da lavoro dato |
+| 074 | T | Superfici equipotenziali |
+| 075 | R | Direzione di moto senza lavoro del campo |
+
+### Sezione 06 — Flusso e teorema di Gauss (#076–100)
+
+| # | Tipo | Domanda sintetica |
+|---|------|-------------------|
+| 076 | T | Definizione flusso elettrico |
+| 077 | T | Teorema di Gauss |
+| 078 | R | Sfera di raggio doppio: come cambia Φ? |
+| 079 | E | Calcolo Φ con angolo dato |
+| 080 | E | Φ con due cariche interne |
+| 081 | R | Φ = 0 implica E = 0? |
+| 082 | T | Gauss per distribuzione sferica |
+| 083 | T | Campo interno al conduttore (con Gauss) |
+| 084 | E | Φ attraverso sfera con Q al centro |
+| 085 | R | Carica esterna: flusso nullo |
+| 086 | T | Gauss per piano infinito |
+| 087 | E | Campo di piano infinito con σ dato |
+| 088 | R | Perché E piano = costante, E puntiforme ∝ 1/r²? |
+| 089 | T | Distribuzione cariche nel conduttore |
+| 090 | R | Gabbia di Faraday |
+| 091 | E | Campo di filo infinito con λ dato |
+| 092 | T | Φ se nessuna carica è racchiusa |
+| 093 | R | Gauss vs Coulomb: equivalenza e generalità |
+| 094 | E | E interno ed esterno a sfera conduttrice |
+| 095 | T | Unità del flusso elettrico |
+| 096 | R | Φ parziale vs flusso totale |
+| 097 | E | Φ con tre cariche interne e una esterna |
+| 098 | R | Campo nullo nella cavità del conduttore |
+| 099 | R | Sfera uniformemente carica: campo esterno |
+| 100 | R | Tre risultati fondamentali del teorema di Gauss |
+
+---
+
+*Legenda: T = Teoria, E = Esercizio numerico, R = Ragionamento concettuale*

@@ -1,0 +1,167 @@
+# ⚡ Il Campo Elettrico — Capitolo 15
+
+> Materiali didattici per la **Quarta Liceo Scientifico**  
+> Libro di riferimento: *Il Nuovo Amaldi per i Licei Scientifici Blu* — Volume 2
+
+[![Licenza: CC BY-NC-SA 4.0](https://img.shields.io/badge/Licenza-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D16-green.svg)](https://nodejs.org/)
+[![pptxgenjs](https://img.shields.io/badge/pptxgenjs-4.x-blue.svg)](https://gitbrent.github.io/PptxGenJS/)
+
+---
+
+## 📦 Contenuto del repository
+
+```
+├── output/
+│   ├── campo_elettrico_presentazione.pptx   # Presentazione (11 slide)
+│   └── flashcard_campo_elettrico.pptx       # 100 Flashcard (201 slide)
+├── src/
+│   ├── presentazione.js                     # Sorgente presentazione
+│   └── flashcard.js                         # Sorgente flashcard
+├── docs/
+│   └── struttura_contenuti.md               # Mappa dettagliata dei contenuti
+├── package.json
+├── .gitignore
+└── LICENSE
+```
+
+---
+
+## 🎯 Materiali inclusi
+
+### 📊 Presentazione — `campo_elettrico_presentazione.pptx`
+
+11 slide in stile dark navy con accenti teal/azzurro/oro, strutturate per lezione frontale.
+
+| Slide | Argomento |
+|-------|-----------|
+| 1 | Copertina |
+| 2 | Indice degli argomenti |
+| 3 | Il vettore campo elettrico — definizione e principio di sovrapposizione |
+| 4 | Campo di una carica puntiforme — modulo, direzione, verso |
+| 5 | Linee di campo — 5 proprietà + dipolo |
+| 6 | Campo elettrico uniforme — condensatore piano + moto di cariche |
+| 7 | Circuitazione del campo elettrico — teorema e conservatività |
+| 8 | Flusso e teorema di Gauss — definizione e 3 applicazioni |
+| 9 | Riepilogo formule fondamentali |
+| 10 | Mappa concettuale |
+| 11 | Slide di chiusura |
+
+---
+
+### 🃏 Flashcard — `flashcard_campo_elettrico.pptx`
+
+**100 flashcard** (201 slide totali: 1 copertina + 100 coppie fronte/retro).  
+Ogni flashcard è codificata per tipo con colori distinti:
+
+| Tipo | Colore | Descrizione |
+|------|--------|-------------|
+| 🩵 **TEORIA** | Teal | Definizioni, enunciati, proprietà |
+| 🟡 **ESERCIZIO** | Oro | Calcoli numerici con soluzione step-by-step |
+| 🟠 **RAGIONAMENTO** | Arancio | Domande concettuali e di approfondimento |
+
+#### Distribuzione per sezione
+
+| Sezione | Card | T | E | R |
+|---------|------|---|---|---|
+| 01 — Il vettore campo elettrico | #001–018 | 6 | 5 | 7 |
+| 02 — Campo di una carica puntiforme | #019–035 | 5 | 7 | 5 |
+| 03 — Linee di campo | #036–049 | 5 | 2 | 7 |
+| 04 — Campo elettrico uniforme | #050–061 | 4 | 4 | 4 |
+| 05 — Circuitazione del campo | #062–075 | 5 | 4 | 5 |
+| 06 — Flusso e teorema di Gauss | #076–100 | 8 | 8 | 9 |
+| **Totale** | **100** | **33** | **30** | **37** |
+
+---
+
+## 🚀 Come rigenerare i file
+
+### Prerequisiti
+
+- [Node.js](https://nodejs.org/) versione 16 o superiore
+- npm (incluso con Node.js)
+
+### Installazione dipendenze
+
+```bash
+npm install
+```
+
+### Generazione
+
+```bash
+# Genera solo la presentazione → output/campo_elettrico_presentazione.pptx
+npm run build:presentazione
+
+# Genera solo le flashcard → output/flashcard_campo_elettrico.pptx
+npm run build:flashcard
+
+# Genera entrambi
+npm run build
+```
+
+> **Nota:** i file `.pptx` sono già inclusi nella cartella `output/` e possono essere usati direttamente senza installare nulla.
+
+---
+
+## 🎨 Stile grafico
+
+Tutti i materiali adottano una palette coerente:
+
+| Ruolo | Colore | Hex |
+|-------|--------|-----|
+| Sfondo principale | Navy scuro | `#0D1B2A` |
+| Sfondo secondario | Navy medio | `#1B2A3E` |
+| Accento primario | Teal | `#00ACC1` |
+| Accento secondario | Azzurro elettrico | `#1E88E5` |
+| Evidenziazione | Oro | `#FFD54F` |
+| Testo | Ghiaccio | `#ECEFF1` |
+
+---
+
+## 📐 Contenuti scientifici — Sezioni del Capitolo 15
+
+### Sezione 1 — Il vettore campo elettrico
+- Definizione operativa: **E = F / q₀**
+- Unità di misura: N/C = V/m
+- Natura vettoriale del campo
+- Principio di sovrapposizione: **E_tot = E₁ + E₂ + … + Eₙ**
+
+### Sezione 2 — Il campo di una carica puntiforme
+- Formula: **E = k|Q| / r²** con k = 8,99×10⁹ N·m²/C²
+- Costante dielettrica del vuoto: ε₀ = 8,85×10⁻¹² C²/(N·m²)
+- Relazione k = 1/(4πε₀)
+
+### Sezione 3 — Linee di campo
+- 5 proprietà fondamentali
+- Schema del dipolo elettrico
+- Linee per conduttori in equilibrio
+
+### Sezione 4 — Campo elettrico uniforme
+- Condensatore piano: **E = σ/ε₀**
+- Relazione E = V/d
+- Moto di cariche nel campo uniforme (analogia con il moto del proiettile)
+
+### Sezione 5 — Circuitazione del campo elettrico
+- Definizione: Γ(E) = Σ Eᵢ·Δlᵢ·cos(θᵢ)
+- **Teorema: Γ(E) = 0** (campo conservativo)
+- Energia potenziale elettrica: ΔU = −W
+- Superfici equipotenziali
+
+### Sezione 6 — Flusso e teorema di Gauss
+- Definizione flusso: **Φ(E) = E·A·cos(θ)**
+- **Teorema di Gauss: Φ(E) = Q_interna / ε₀**
+- Applicazioni: campo interno al conduttore, distribuzione sferica, piano infinito, filo infinito
+- Gabbia di Faraday
+
+---
+
+## 📄 Licenza
+
+Questo materiale è rilasciato sotto licenza  
+**[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)**.
+
+Puoi usarlo e adattarlo liberamente per scopi didattici non commerciali, citando la fonte.
+
+I contenuti scientifici fanno riferimento a:  
+Amaldi, U. — *Il Nuovo Amaldi per i Licei Scientifici Blu*, Volume 2 — Zanichelli.
