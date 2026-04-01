@@ -1,0 +1,407 @@
+const PptxGenJS = require("/home/claude/.npm-global/lib/node_modules/pptxgenjs");
+
+const pres = new PptxGenJS();
+pres.layout = "LAYOUT_16x9";
+pres.title = "Il Campo Elettrico – Capitolo 15";
+pres.author = "Fisica – Quarta Liceo Scientifico";
+
+// ─── PALETTE ───────────────────────────────────────────────────────────────
+const C = {
+  navy:     "0D1B2A",  // sfondo principale
+  navy2:    "1B2A3E",  // sfondo secondario
+  blue:     "1565C0",  // blu medio
+  electric: "1E88E5",  // azzurro elettrico
+  teal:     "00ACC1",  // teal accent
+  gold:     "FFD54F",  // oro accento
+  white:    "FFFFFF",
+  light:    "E3F2FD",
+  muted:    "90CAF9",
+  text:     "ECEFF1",
+  gray:     "546E7A",
+};
+
+const makeShadow = () => ({ type: "outer", blur: 8, offset: 3, angle: 135, color: "000000", opacity: 0.25 });
+
+// ─── HELPER: slide content (sfondo navy2) ──────────────────────────────────
+function contentSlide(title, accent) {
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy2 };
+  // barra superiore
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.72, fill: { color: C.navy }, line: { width: 0 } });
+  // barra accent laterale sinistra
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 0.22, h: 5.625, fill: { color: accent || C.teal }, line: { width: 0 } });
+  // titolo
+  sl.addText(title, { x: 0.45, y: 0.1, w: 9.3, h: 0.55, fontSize: 22, bold: true, color: C.white, fontFace: "Calibri", valign: "middle", margin: 0 });
+  return sl;
+}
+
+// ─── SLIDE 1 – COPERTINA ──────────────────────────────────────────────────
+{
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy };
+
+  // Cerchio decorativo grande
+  sl.addShape(pres.ShapeType.ellipse, { x: 6.8, y: -1.2, w: 5.5, h: 5.5, fill: { color: C.blue, transparency: 75 }, line: { width: 0 } });
+  sl.addShape(pres.ShapeType.ellipse, { x: 7.5, y: -0.5, w: 3.5, h: 3.5, fill: { color: C.teal, transparency: 80 }, line: { width: 0 } });
+
+  // Barra accent
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 0.35, h: 5.625, fill: { color: C.teal }, line: { width: 0 } });
+
+  // Etichetta capitolo
+  sl.addShape(pres.ShapeType.rect, { x: 0.6, y: 1.0, w: 3.0, h: 0.42, fill: { color: C.teal }, line: { width: 0 }, shadow: makeShadow() });
+  sl.addText("CAPITOLO 15 · VOLUME 2", { x: 0.6, y: 1.0, w: 3.0, h: 0.42, fontSize: 10, bold: true, color: C.navy, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+
+  // Titolo principale
+  sl.addText("Il Campo\nElettrico", { x: 0.6, y: 1.55, w: 8.5, h: 2.2, fontSize: 58, bold: true, color: C.white, fontFace: "Calibri", valign: "middle" });
+
+  // Sottotitolo
+  sl.addText("Fisica · Quarta Liceo Scientifico", { x: 0.6, y: 3.8, w: 8, h: 0.45, fontSize: 16, color: C.muted, fontFace: "Calibri", italic: true });
+
+  // Formula decorativa
+  sl.addText("E = F / q₀", { x: 6.5, y: 4.5, w: 3.2, h: 0.7, fontSize: 22, bold: true, color: C.gold, fontFace: "Calibri", align: "center", valign: "middle" });
+
+  // Linea separatrice
+  sl.addShape(pres.ShapeType.rect, { x: 0.6, y: 3.72, w: 5.5, h: 0.04, fill: { color: C.teal }, line: { width: 0 } });
+}
+
+// ─── SLIDE 2 – INDICE ─────────────────────────────────────────────────────
+{
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy };
+
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 0.22, h: 5.625, fill: { color: C.gold }, line: { width: 0 } });
+  sl.addText("Indice degli Argomenti", { x: 0.45, y: 0.2, w: 9, h: 0.6, fontSize: 26, bold: true, color: C.white, fontFace: "Calibri", valign: "middle", margin: 0 });
+  sl.addShape(pres.ShapeType.rect, { x: 0.45, y: 0.88, w: 5.5, h: 0.04, fill: { color: C.gold }, line: { width: 0 } });
+
+  const sections = [
+    { n: "01", label: "Il vettore campo elettrico",              col: C.teal },
+    { n: "02", label: "Il campo di una carica puntiforme",       col: C.electric },
+    { n: "03", label: "Linee di campo",                          col: C.teal },
+    { n: "04", label: "Il campo elettrico uniforme",             col: C.electric },
+    { n: "05", label: "La circuitazione del campo elettrico",    col: C.teal },
+    { n: "06", label: "Il flusso e il teorema di Gauss",         col: C.electric },
+  ];
+
+  sections.forEach((s, i) => {
+    const col = i < 3 ? 0 : 1;
+    const row = i % 3;
+    const x = 0.45 + col * 4.85;
+    const y = 1.1 + row * 1.35;
+
+    sl.addShape(pres.ShapeType.rect, { x, y, w: 4.5, h: 1.15, fill: { color: C.navy2 }, line: { width: 0 }, shadow: makeShadow() });
+    sl.addShape(pres.ShapeType.rect, { x, y, w: 0.65, h: 1.15, fill: { color: s.col }, line: { width: 0 } });
+    sl.addText(s.n, { x, y, w: 0.65, h: 1.15, fontSize: 18, bold: true, color: C.navy, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+    sl.addText(s.label, { x: x + 0.75, y, w: 3.65, h: 1.15, fontSize: 13, color: C.text, fontFace: "Calibri", valign: "middle" });
+  });
+}
+
+// ─── SLIDE 3 – Il Vettore Campo Elettrico (introduzione) ──────────────────
+{
+  const sl = contentSlide("01 · Il vettore campo elettrico", C.teal);
+
+  // Box sinistra – concetto
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 4.6, h: 4.45, fill: { color: C.navy }, line: { color: C.teal, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Definizione", { x: 0.5, y: 0.95, w: 4.2, h: 0.45, fontSize: 14, bold: true, color: C.teal, fontFace: "Calibri" });
+  sl.addText([
+    { text: "Il campo elettrico ", options: { color: C.text } },
+    { text: "E", options: { color: C.gold, bold: true, italic: true } },
+    { text: " in un punto P è definito come la forza elettrica che agisce su una carica di prova positiva ", options: { color: C.text } },
+    { text: "q₀", options: { color: C.gold, bold: true } },
+    { text: " posta in quel punto, divisa per la carica stessa:", options: { color: C.text } },
+  ], { x: 0.5, y: 1.45, w: 4.2, h: 1.4, fontSize: 13, fontFace: "Calibri", valign: "top" });
+
+  // Formula
+  sl.addShape(pres.ShapeType.rect, { x: 0.7, y: 2.95, w: 3.8, h: 0.75, fill: { color: C.teal, transparency: 85 }, line: { color: C.teal, width: 1 } });
+  sl.addText("E = F / q₀", { x: 0.7, y: 2.95, w: 3.8, h: 0.75, fontSize: 22, bold: true, color: C.gold, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+
+  sl.addText([
+    { text: "• ", options: { color: C.teal } }, { text: "E", options: { color: C.gold, bold: true, italic: true } },
+    { text: " è una ", options: { color: C.text } }, { text: "grandezza vettoriale", options: { color: C.white, bold: true } },
+    { text: "\n• Unità di misura: ", options: { color: C.text } }, { text: "N/C", options: { color: C.gold, bold: true } },
+    { text: " (equivalente a V/m)\n• Stessa direzione e verso della forza su q₀ > 0\n• È una proprietà dello ", options: { color: C.text } },
+    { text: "spazio", options: { color: C.white, bold: true } }, { text: ", non dipende da q₀", options: { color: C.text } },
+  ], { x: 0.5, y: 3.75, w: 4.2, h: 1.45, fontSize: 12, fontFace: "Calibri", valign: "top" });
+
+  // Box destra – principio di sovrapposizione
+  sl.addShape(pres.ShapeType.rect, { x: 5.2, y: 0.85, w: 4.55, h: 4.45, fill: { color: C.navy }, line: { color: C.electric, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Principio di Sovrapposizione", { x: 5.35, y: 0.95, w: 4.2, h: 0.45, fontSize: 14, bold: true, color: C.electric, fontFace: "Calibri" });
+  sl.addText("Il campo elettrico totale prodotto da più cariche è la ", { x: 5.35, y: 1.45, w: 4.2, h: 0.5, fontSize: 12, color: C.text, fontFace: "Calibri" });
+  sl.addText("somma vettoriale", { x: 5.35, y: 1.88, w: 4.2, h: 0.35, fontSize: 13, bold: true, color: C.white, fontFace: "Calibri" });
+  sl.addText("dei campi prodotti da ciascuna carica singolarmente:", { x: 5.35, y: 2.2, w: 4.2, h: 0.45, fontSize: 12, color: C.text, fontFace: "Calibri" });
+
+  sl.addShape(pres.ShapeType.rect, { x: 5.45, y: 2.72, w: 3.9, h: 0.7, fill: { color: C.electric, transparency: 85 }, line: { color: C.electric, width: 1 } });
+  sl.addText("E_tot = E₁ + E₂ + … + Eₙ", { x: 5.45, y: 2.72, w: 3.9, h: 0.7, fontSize: 16, bold: true, color: C.gold, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+
+  sl.addText([
+    { text: "Conseguenze:\n", options: { color: C.muted, bold: true } },
+    { text: "• Ogni carica contribuisce ", options: { color: C.text } }, { text: "indipendentemente\n", options: { color: C.white, bold: true } },
+    { text: "• Si applica la geometria vettoriale\n", options: { color: C.text } },
+    { text: "• Valido in regime elettrostatico", options: { color: C.text } },
+  ], { x: 5.35, y: 3.5, w: 4.2, h: 1.75, fontSize: 12, fontFace: "Calibri", valign: "top" });
+}
+
+// ─── SLIDE 4 – Campo di una carica puntiforme ─────────────────────────────
+{
+  const sl = contentSlide("02 · Il campo di una carica puntiforme", C.electric);
+
+  // Legge di Coulomb → campo
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 9.4, h: 1.2, fill: { color: C.navy }, line: { color: C.electric, width: 1.5 } });
+  sl.addText("Dalla Legge di Coulomb al Campo Elettrico", { x: 0.55, y: 0.9, w: 9.0, h: 0.4, fontSize: 14, bold: true, color: C.electric, fontFace: "Calibri" });
+  sl.addText([
+    { text: "La forza su q₀ è  F = k·Q·q₀/r²  →  dividendo per q₀:  ", options: { color: C.text } },
+    { text: "E = k·Q / r²", options: { color: C.gold, bold: true, fontSize: 15 } },
+    { text: "   dove k = 8,99 × 10⁹ N·m²/C²", options: { color: C.muted } },
+  ], { x: 0.55, y: 1.28, w: 9.0, h: 0.6, fontSize: 13, fontFace: "Calibri", valign: "middle" });
+
+  // 3 schede caratteristiche
+  const cards = [
+    { title: "Modulo", body: "E = k|Q| / r²\n\nCresce avvicinandosi alla carica (dipende da r⁻²)", col: C.teal },
+    { title: "Direzione", body: "Radiale rispetto alla carica sorgente Q in ogni punto dello spazio", col: C.electric },
+    { title: "Verso", body: "Uscente (carica +)\nEntrante (carica −)\n\nSi inverte cambiando il segno di Q", col: C.gold },
+  ];
+
+  cards.forEach((c, i) => {
+    const x = 0.35 + i * 3.22;
+    sl.addShape(pres.ShapeType.rect, { x, y: 2.25, w: 3.0, h: 2.85, fill: { color: C.navy }, line: { color: c.col, width: 2 }, shadow: makeShadow() });
+    sl.addShape(pres.ShapeType.rect, { x, y: 2.25, w: 3.0, h: 0.5, fill: { color: c.col }, line: { width: 0 } });
+    sl.addText(c.title, { x, y: 2.25, w: 3.0, h: 0.5, fontSize: 14, bold: true, color: C.navy, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+    sl.addText(c.body, { x: x + 0.12, y: 2.82, w: 2.76, h: 2.2, fontSize: 12.5, color: C.text, fontFace: "Calibri", valign: "top" });
+  });
+
+  // Nota costante dielettrica
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 5.15, w: 9.4, h: 0.35, fill: { color: C.teal, transparency: 80 }, line: { width: 0 } });
+  sl.addText("💡  Nel vuoto: ε₀ = 8,85 × 10⁻¹² C²/(N·m²)  →  k = 1/(4πε₀) = 8,99 × 10⁹ N·m²/C²", { x: 0.45, y: 5.15, w: 9.2, h: 0.35, fontSize: 11, color: C.text, fontFace: "Calibri", valign: "middle" });
+}
+
+// ─── SLIDE 5 – Linee di Campo ─────────────────────────────────────────────
+{
+  const sl = contentSlide("03 · Le linee di campo elettrico", C.teal);
+
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 5.35, h: 4.5, fill: { color: C.navy }, line: { color: C.teal, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Proprietà delle linee di campo", { x: 0.5, y: 0.95, w: 5.0, h: 0.4, fontSize: 14, bold: true, color: C.teal, fontFace: "Calibri" });
+  sl.addText([
+    { text: "1. ", options: { bold: true, color: C.gold } },
+    { text: "Tangente al campo: ", options: { bold: true, color: C.white } },
+    { text: "il vettore E è tangente alla linea in ogni punto\n\n", options: { color: C.text } },
+    { text: "2. ", options: { bold: true, color: C.gold } },
+    { text: "Verso: ", options: { bold: true, color: C.white } },
+    { text: "partono da cariche positive, terminano su cariche negative\n\n", options: { color: C.text } },
+    { text: "3. ", options: { bold: true, color: C.gold } },
+    { text: "Densità: ", options: { bold: true, color: C.white } },
+    { text: "dove le linee sono più fitte, il campo è più intenso\n\n", options: { color: C.text } },
+    { text: "4. ", options: { bold: true, color: C.gold } },
+    { text: "Non si incrociano: ", options: { bold: true, color: C.white } },
+    { text: "il campo ha una sola direzione in ogni punto\n\n", options: { color: C.text } },
+    { text: "5. ", options: { bold: true, color: C.gold } },
+    { text: "Non sono chiuse: ", options: { bold: true, color: C.white } },
+    { text: "iniziano e finiscono su cariche (o all'infinito)", options: { color: C.text } },
+  ], { x: 0.5, y: 1.42, w: 5.0, h: 3.75, fontSize: 12.5, fontFace: "Calibri", valign: "top" });
+
+  // Box destra – casi particolari
+  sl.addShape(pres.ShapeType.rect, { x: 5.9, y: 0.85, w: 3.85, h: 2.1, fill: { color: C.navy }, line: { color: C.electric, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Carica positiva isolata", { x: 6.05, y: 0.92, w: 3.5, h: 0.38, fontSize: 13, bold: true, color: C.electric, fontFace: "Calibri" });
+  sl.addText("Linee radiali uscenti, distribuzione uniforme; l'intensità cala con r²", { x: 6.05, y: 1.34, w: 3.55, h: 1.45, fontSize: 12, color: C.text, fontFace: "Calibri", valign: "top" });
+
+  sl.addShape(pres.ShapeType.rect, { x: 5.9, y: 3.1, w: 3.85, h: 2.25, fill: { color: C.navy }, line: { color: C.gold, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Dipolo elettrico", { x: 6.05, y: 3.18, w: 3.5, h: 0.38, fontSize: 13, bold: true, color: C.gold, fontFace: "Calibri" });
+  sl.addText("Le linee partono dalla carica + e arrivano alla carica −. La regione tra le cariche ha campo intenso. Schema a \"fiocco\" simmetrico.", { x: 6.05, y: 3.6, w: 3.55, h: 1.65, fontSize: 12, color: C.text, fontFace: "Calibri", valign: "top" });
+}
+
+// ─── SLIDE 6 – Campo Elettrico Uniforme ───────────────────────────────────
+{
+  const sl = contentSlide("04 · Il campo elettrico uniforme", C.gold);
+
+  // Header intro
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 9.4, h: 0.85, fill: { color: C.navy }, line: { color: C.gold, width: 1.5 } });
+  sl.addText([
+    { text: "Campo uniforme: ", options: { bold: true, color: C.gold } },
+    { text: "intensità, direzione e verso costanti in ogni punto. Si realizza tra le armature piane parallele di un condensatore piano.", options: { color: C.text } },
+  ], { x: 0.5, y: 0.88, w: 9.1, h: 0.78, fontSize: 13, fontFace: "Calibri", valign: "middle" });
+
+  // 2 box principali
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 1.85, w: 4.5, h: 3.55, fill: { color: C.navy }, line: { color: C.gold, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Condensatore Piano", { x: 0.5, y: 1.93, w: 4.2, h: 0.4, fontSize: 14, bold: true, color: C.gold, fontFace: "Calibri" });
+  sl.addText([
+    { text: "Il campo tra le armature (area A, distanza d, carica Q) vale:\n\n", options: { color: C.text } },
+    { text: "E = σ / ε₀ = Q / (ε₀ · A)", options: { bold: true, color: C.gold, fontSize: 16 } },
+    { text: "\n\nσ = densità superficiale di carica\nε₀ = permittività del vuoto\n\nLe linee di campo sono ", options: { color: C.text } },
+    { text: "parallele e equidistanti", options: { bold: true, color: C.white } },
+    { text: " perpendicolari alle armature", options: { color: C.text } },
+  ], { x: 0.5, y: 2.38, w: 4.2, h: 2.9, fontSize: 12.5, fontFace: "Calibri", valign: "top" });
+
+  sl.addShape(pres.ShapeType.rect, { x: 5.1, y: 1.85, w: 4.6, h: 3.55, fill: { color: C.navy }, line: { color: C.teal, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Moto di una carica nel campo", { x: 5.25, y: 1.93, w: 4.2, h: 0.4, fontSize: 14, bold: true, color: C.teal, fontFace: "Calibri" });
+  sl.addText([
+    { text: "La forza su una carica q nel campo uniforme è:\n\n", options: { color: C.text } },
+    { text: "F = q · E  (costante)", options: { bold: true, color: C.gold, fontSize: 15 } },
+    { text: "\n\nAccelerazione costante → moto uniformemente accelerato\n\nAnalogo al moto in campo gravitazionale uniforme:\n", options: { color: C.text } },
+    { text: "• Perpendicolare al campo: moto rettilineo uniforme\n• Parallelo al campo: accelerazione costante", options: { color: C.muted } },
+  ], { x: 5.25, y: 2.38, w: 4.2, h: 2.9, fontSize: 12.5, fontFace: "Calibri", valign: "top" });
+}
+
+// ─── SLIDE 7 – Circuitazione del Campo ────────────────────────────────────
+{
+  const sl = contentSlide("05 · La circuitazione del campo elettrico", C.teal);
+
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 9.4, h: 1.0, fill: { color: C.navy }, line: { color: C.teal, width: 1.5 } });
+  sl.addText([
+    { text: "Circuitazione di E lungo un percorso chiuso: ", options: { bold: true, color: C.teal } },
+    { text: "Γ(E) = ΣEᵢ·Δlᵢ·cos(θᵢ)", options: { bold: true, color: C.gold } },
+    { text: "  con la somma estesa all'intero percorso chiuso.", options: { color: C.text } },
+  ], { x: 0.5, y: 0.88, w: 9.1, h: 0.94, fontSize: 13, fontFace: "Calibri", valign: "middle" });
+
+  // Box risultato fondamentale
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 2.0, w: 4.7, h: 3.4, fill: { color: C.navy }, line: { color: C.gold, width: 2 }, shadow: makeShadow() });
+  sl.addText("Teorema della Circuitazione", { x: 0.5, y: 2.08, w: 4.4, h: 0.42, fontSize: 13, bold: true, color: C.gold, fontFace: "Calibri" });
+  sl.addShape(pres.ShapeType.rect, { x: 0.6, y: 2.6, w: 4.0, h: 0.72, fill: { color: C.gold, transparency: 85 }, line: { color: C.gold, width: 1 } });
+  sl.addText("Γ(E) = 0", { x: 0.6, y: 2.6, w: 4.0, h: 0.72, fontSize: 24, bold: true, color: C.gold, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+  sl.addText([
+    { text: "Il campo elettrostatico è ", options: { color: C.text } },
+    { text: "conservativo", options: { bold: true, color: C.white } },
+    { text: ": il lavoro compiuto dalla forza elettrica lungo un percorso chiuso è sempre nullo.\n\n", options: { color: C.text } },
+    { text: "Conseguenza: ", options: { bold: true, color: C.teal } },
+    { text: "il lavoro W dipende solo dalla posizione iniziale e finale, non dal percorso scelto.", options: { color: C.text } },
+  ], { x: 0.5, y: 3.4, w: 4.4, h: 1.9, fontSize: 12.5, fontFace: "Calibri", valign: "top" });
+
+  // Box destra – lavoro ed energia
+  sl.addShape(pres.ShapeType.rect, { x: 5.25, y: 2.0, w: 4.5, h: 3.4, fill: { color: C.navy }, line: { color: C.electric, width: 1.5 }, shadow: makeShadow() });
+  sl.addText("Lavoro ed energia potenziale", { x: 5.4, y: 2.08, w: 4.1, h: 0.42, fontSize: 13, bold: true, color: C.electric, fontFace: "Calibri" });
+  sl.addText([
+    { text: "Il lavoro del campo su una carica q₀:\n\n", options: { color: C.text } },
+    { text: "W = q₀ · E · d · cos(θ)", options: { bold: true, color: C.gold, fontSize: 14 } },
+    { text: "\n\nSi definisce l'energia potenziale elettrica Uₑ tale che:\n\n", options: { color: C.text } },
+    { text: "W = −ΔUₑ = Uₑ,A − Uₑ,B", options: { bold: true, color: C.gold, fontSize: 14 } },
+    { text: "\n\nIl campo elettrostatico è legato al gradiente del potenziale V.", options: { color: C.muted } },
+  ], { x: 5.4, y: 2.55, w: 4.1, h: 2.75, fontSize: 12.5, fontFace: "Calibri", valign: "top" });
+}
+
+// ─── SLIDE 8 – Flusso e Teorema di Gauss ──────────────────────────────────
+{
+  const sl = contentSlide("06 · Il flusso e il teorema di Gauss", C.electric);
+
+  // Definizione flusso
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 0.85, w: 9.4, h: 1.05, fill: { color: C.navy }, line: { color: C.electric, width: 1.5 } });
+  sl.addText([
+    { text: "Flusso del campo elettrico: ", options: { bold: true, color: C.electric } },
+    { text: "Φ(E) = E · A · cos(θ)", options: { bold: true, color: C.gold } },
+    { text: "   dove θ è l'angolo tra E e la normale alla superficie A. Unità: N·m²/C", options: { color: C.muted } },
+  ], { x: 0.5, y: 0.9, w: 9.1, h: 0.95, fontSize: 13, fontFace: "Calibri", valign: "middle" });
+
+  // Teorema di Gauss – box centrale
+  sl.addShape(pres.ShapeType.rect, { x: 0.35, y: 2.05, w: 9.4, h: 1.3, fill: { color: C.electric, transparency: 85 }, line: { color: C.electric, width: 2 }, shadow: makeShadow() });
+  sl.addText("⚡  Teorema di Gauss", { x: 0.5, y: 2.1, w: 9.0, h: 0.42, fontSize: 14, bold: true, color: C.electric, fontFace: "Calibri" });
+  sl.addText([
+    { text: "Il flusso del campo elettrico attraverso una superficie chiusa è uguale alla carica totale racchiusa divisa per ε₀:\n", options: { color: C.text } },
+    { text: "  Φ(E) = Q_interna / ε₀", options: { bold: true, color: C.gold, fontSize: 16 } },
+  ], { x: 0.5, y: 2.55, w: 9.0, h: 0.72, fontSize: 13, fontFace: "Calibri", valign: "middle" });
+
+  // 3 applicazioni
+  const apps = [
+    { title: "Conduttore in equilibrio", body: "Il campo all'interno di un conduttore in equilibrio elettrostatico è zero. Le cariche si distribuiscono sulla superficie.", col: C.teal },
+    { title: "Distribuzione sferica", body: "Per una sfera di carica Q, il campo esterno coincide con quello di una carica puntiforme posta al centro.", col: C.electric },
+    { title: "Piano infinito", body: "Per un piano infinito con densità σ, il campo vale E = σ/(2ε₀) perpendicolare al piano su entrambi i lati.", col: C.gold },
+  ];
+  apps.forEach((a, i) => {
+    const x = 0.35 + i * 3.22;
+    sl.addShape(pres.ShapeType.rect, { x, y: 3.55, w: 3.0, h: 2.0, fill: { color: C.navy }, line: { color: a.col, width: 1.5 }, shadow: makeShadow() });
+    sl.addShape(pres.ShapeType.rect, { x, y: 3.55, w: 3.0, h: 0.45, fill: { color: a.col }, line: { width: 0 } });
+    sl.addText(a.title, { x, y: 3.55, w: 3.0, h: 0.45, fontSize: 12, bold: true, color: C.navy, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+    sl.addText(a.body, { x: x + 0.1, y: 4.03, w: 2.8, h: 1.45, fontSize: 11.5, color: C.text, fontFace: "Calibri", valign: "top" });
+  });
+}
+
+// ─── SLIDE 9 – Riepilogo Formule ──────────────────────────────────────────
+{
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy };
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 0.22, h: 5.625, fill: { color: C.gold }, line: { width: 0 } });
+  sl.addText("Riepilogo delle Formule Fondamentali", { x: 0.45, y: 0.15, w: 9.1, h: 0.6, fontSize: 24, bold: true, color: C.white, fontFace: "Calibri", valign: "middle", margin: 0 });
+  sl.addShape(pres.ShapeType.rect, { x: 0.45, y: 0.82, w: 5.5, h: 0.04, fill: { color: C.gold }, line: { width: 0 } });
+
+  const formule = [
+    { label: "Definizione campo E",              formula: "E = F / q₀",              col: C.teal },
+    { label: "Campo carica puntiforme",          formula: "E = k|Q| / r²",           col: C.electric },
+    { label: "Campo condensatore piano",         formula: "E = σ / ε₀",             col: C.gold },
+    { label: "Circuitazione (campo conserv.)",   formula: "Γ(E) = 0",               col: C.teal },
+    { label: "Flusso del campo",                 formula: "Φ(E) = E·A·cos(θ)",      col: C.electric },
+    { label: "Teorema di Gauss",                 formula: "Φ(E) = Q_int / ε₀",      col: C.gold },
+  ];
+
+  formule.forEach((f, i) => {
+    const col = i < 3 ? 0 : 1;
+    const row = i % 3;
+    const x = 0.45 + col * 4.85;
+    const y = 1.0 + row * 1.52;
+    sl.addShape(pres.ShapeType.rect, { x, y, w: 4.55, h: 1.38, fill: { color: C.navy2 }, line: { color: f.col, width: 1.5 }, shadow: makeShadow() });
+    sl.addShape(pres.ShapeType.rect, { x, y, w: 0.18, h: 1.38, fill: { color: f.col }, line: { width: 0 } });
+    sl.addText(f.label, { x: x + 0.28, y: y + 0.06, w: 4.1, h: 0.38, fontSize: 11, color: C.muted, fontFace: "Calibri" });
+    sl.addText(f.formula, { x: x + 0.28, y: y + 0.48, w: 4.1, h: 0.75, fontSize: 19, bold: true, color: C.gold, fontFace: "Calibri", valign: "middle" });
+  });
+}
+
+// ─── SLIDE 10 – Mappa Concettuale ─────────────────────────────────────────
+{
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy };
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 0.22, h: 5.625, fill: { color: C.teal }, line: { width: 0 } });
+  sl.addText("Mappa Concettuale – Il Campo Elettrico", { x: 0.45, y: 0.15, w: 9.1, h: 0.55, fontSize: 23, bold: true, color: C.white, fontFace: "Calibri", valign: "middle", margin: 0 });
+  sl.addShape(pres.ShapeType.rect, { x: 0.45, y: 0.78, w: 5.5, h: 0.04, fill: { color: C.teal }, line: { width: 0 } });
+
+  // Nodo centrale
+  sl.addShape(pres.ShapeType.ellipse, { x: 3.8, y: 1.6, w: 2.4, h: 0.9, fill: { color: C.teal }, line: { width: 0 }, shadow: makeShadow() });
+  sl.addText("CAMPO\nELETTRICO E", { x: 3.8, y: 1.6, w: 2.4, h: 0.9, fontSize: 13, bold: true, color: C.navy, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+
+  // Nodi satellite
+  const nodes = [
+    { label: "Carica\npuntiforme\nE=kQ/r²",       x: 0.2,  y: 0.9,  col: C.electric },
+    { label: "Linee\ndi campo",                    x: 0.2,  y: 2.7,  col: C.electric },
+    { label: "Campo\nuniforme\nE=σ/ε₀",           x: 0.2,  y: 4.35, col: C.electric },
+    { label: "Circuitazione\nΓ(E)=0",             x: 7.4,  y: 0.9,  col: C.gold },
+    { label: "Flusso\nΦ(E)=E·A·cosθ",            x: 7.4,  y: 2.7,  col: C.gold },
+    { label: "Teorema\ndi Gauss",                  x: 7.4,  y: 4.35, col: C.gold },
+  ];
+
+  nodes.forEach(n => {
+    sl.addShape(pres.ShapeType.rect, { x: n.x, y: n.y, w: 2.4, h: 0.95, fill: { color: C.navy2 }, line: { color: n.col, width: 1.5 }, shadow: makeShadow() });
+    sl.addText(n.label, { x: n.x + 0.08, y: n.y, w: 2.25, h: 0.95, fontSize: 11.5, color: C.text, fontFace: "Calibri", align: "center", valign: "middle" });
+    // Frecce (linee)
+    const fromX = n.x < 5 ? n.x + 2.4 : n.x;
+    const toX   = n.x < 5 ? 3.8       : 6.2;
+    const fromY = n.y + 0.475;
+    const toY   = 2.05;
+    sl.addShape(pres.ShapeType.line, { x: fromX, y: fromY, w: toX - fromX, h: toY - fromY, line: { color: n.col, width: 1, dashType: "dash" } });
+  });
+}
+
+// ─── SLIDE 11 – CHIUSURA ──────────────────────────────────────────────────
+{
+  const sl = pres.addSlide();
+  sl.background = { color: C.navy };
+
+  sl.addShape(pres.ShapeType.ellipse, { x: -1, y: -1, w: 5, h: 5, fill: { color: C.blue, transparency: 80 }, line: { width: 0 } });
+  sl.addShape(pres.ShapeType.ellipse, { x: 7.5, y: 2.5, w: 4, h: 4, fill: { color: C.teal, transparency: 85 }, line: { width: 0 } });
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.25, fill: { color: C.teal }, line: { width: 0 } });
+  sl.addShape(pres.ShapeType.rect, { x: 0, y: 5.375, w: 10, h: 0.25, fill: { color: C.teal }, line: { width: 0 } });
+
+  sl.addText("Capitolo 15 completato!", { x: 0.5, y: 1.2, w: 9, h: 0.7, fontSize: 32, bold: true, color: C.white, fontFace: "Calibri", align: "center" });
+  sl.addShape(pres.ShapeType.rect, { x: 2.5, y: 2.0, w: 5, h: 0.05, fill: { color: C.gold }, line: { width: 0 } });
+
+  sl.addText([
+    { text: "Il campo elettrico ", options: { color: C.text } }, { text: "E", options: { bold: true, italic: true, color: C.gold } },
+    { text: " è il concetto chiave per descrivere l'azione a distanza delle cariche elettriche.", options: { color: C.text } },
+  ], { x: 1.5, y: 2.2, w: 7, h: 0.9, fontSize: 14, fontFace: "Calibri", align: "center", valign: "middle" });
+
+  const tags = ["E = F/q₀", "E = kQ/r²", "Γ(E)=0", "Φ(E)=Q/ε₀", "Linee di campo"];
+  tags.forEach((t, i) => {
+    const x = 0.8 + i * 1.72;
+    sl.addShape(pres.ShapeType.rect, { x, y: 3.3, w: 1.55, h: 0.6, fill: { color: C.navy2 }, line: { color: C.teal, width: 1 } });
+    sl.addText(t, { x, y: 3.3, w: 1.55, h: 0.6, fontSize: 10, bold: true, color: C.gold, fontFace: "Calibri", align: "center", valign: "middle", margin: 0 });
+  });
+
+  sl.addText("Il Nuovo Amaldi per i Licei Scientifici Blu · Vol. 2 · Cap. 15", { x: 1, y: 4.6, w: 8, h: 0.45, fontSize: 12, color: C.gray, fontFace: "Calibri", align: "center", italic: true });
+}
+
+// ─── EXPORT ───────────────────────────────────────────────────────────────
+pres.writeFile({ fileName: "/home/claude/campo_elettrico.pptx" })
+  .then(() => console.log("✅ Presentazione creata: campo_elettrico.pptx"))
+  .catch(e => { console.error("❌ Errore:", e); process.exit(1); });
